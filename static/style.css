@@ -1,0 +1,214 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #1c2237, #202c44);
+  color: #fff;
+}
+
+.container {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.logo {
+  width: 60px;
+  display: block;
+  margin: 20px auto;
+  border-radius: 50%;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.mood-options {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.mood-options button {
+  background-color: rgba(255,255,255,0.07);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  margin: 8px 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background 0.2s;
+}
+
+.mood-options button:hover {
+  background-color: rgba(255,255,255,0.15);
+}
+
+.slider {
+  width: 100%;
+  margin: 15px 0;
+}
+
+.continue-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #2979ff;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+
+.continue-btn:hover {
+  background: #1857b6;
+}
+
+.quick-set {
+  margin-top: 12px;
+  text-align: center;
+}
+.quick-set button {
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 16px;
+  margin: 0 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+.quick-set button:hover {
+  background: #2979ff;
+}
+
+#choiceCard, #moodCard, #stressCard, #chatCard {
+  display: none;
+}
+#choiceCard { display: block; }
+
+.chat-card input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 1.1rem;
+}
+
+.msg_card_body {
+  min-height: 120px;
+  margin-bottom: 10px;
+}
+
+.d-flex {
+  display: flex;
+}
+.justify-content-end {
+  justify-content: flex-end;
+}
+.justify-content-start {
+  justify-content: flex-start;
+}
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+.rounded-circle {
+  border-radius: 50%;
+}
+.user_img_msg {
+  width: 36px;
+  height: 36px;
+  margin: 0 8px;
+}
+.msg_cotainer, .msg_cotainer_send {
+  background: rgba(255,255,255,0.13);
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  white-space: pre-line;
+}
+.msg_cotainer_send {
+  background: #2979ff;
+  color: #fff;
+}
+.msg_time, .msg_time_send {
+  display: block;
+  font-size: 0.8rem;
+  color: #b0b8c9;
+  margin-top: 4px;
+}
+
+.video-card video {
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 10px;
+}
+
+.bottom-message {
+  position: fixed;
+  bottom: 12px;
+  right: 20px;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  font-style: italic;
+  z-index: 999;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+}
+
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.main-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.08rem;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+.main-nav a:hover {
+  color: #2979ff;
+  border-bottom: 2px solid #2979ff;
+}
+
+@media (max-width: 600px) {
+  .container {
+    max-width: 98vw;
+    padding: 8px;
+  }
+  .card {
+    padding: 12px;
+  }
+  .logo {
+    width: 44px;
+  }
+  .title {
+    font-size: 1.5rem;
+  }
+}

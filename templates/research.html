@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Research | StudyBot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='research.css') }}" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="{{ url_for('static', filename='img/student.png') }}" alt="Student Icon" />
+      <span>STUDYBOT</span>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/tech">Tech</a>
+      <a href="/chat">Start Chat</a>
+      <a href="/research">Research</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Research Behind StudyBot</h1>
+      <p>Our mission is to combine emotional AI with accessible mental health support. Below is a breakdown of the research powering our chatbot.</p>
+    </section>
+
+    <section class="research-area">
+      <h2>📚 Literature Review</h2>
+      <p>Studies show AI chatbots can support early-stage mental health needs when built with emotional intelligence. We reference work in NLP, CBT frameworks, and user trust-building.</p>
+    </section>
+
+    <section class="research-area">
+      <h2>🧠 Emotional AI</h2>
+      <p>We utilize sentiment detection through HuggingFace and LangChain to tailor replies based on user emotion and mood ratings. No diagnosis is made, only validation and support.</p>
+    </section>
+
+    <section class="research-area">
+      <h2>🧪 Evaluation & Accuracy</h2>
+      <ul>
+        <li>Response empathy tested through user surveys</li>
+        <li>Accuracy in mood interpretation and stress-level onboarding</li>
+        <li>Feedback loop for prompt refinement</li>
+      </ul>
+    </section>
+
+    <section class="research-area">
+      <h2>⚙️ Architecture Overview</h2>
+      <p>The system combines Flask, LangChain, OpenAI, HuggingFace, and Pinecone for contextual and emotional interaction. Vector search ensures accurate responses from provided PDFs.</p>
+    </section>
+
+    <section class="research-area">
+      <h2>🛡️ Ethics & Privacy</h2>
+      <p>No user data is stored. The system follows a privacy-first approach, avoiding any sensitive data collection. All interactions are anonymous and non-diagnostic.</p>
+    </section>
+
+    <section class="research-area">
+      <h2>🚀 Future Directions</h2>
+      <ul>
+        <li>Journal tracking & visualized mood analytics</li>
+        <li>Voice input & speech emotion recognition</li>
+        <li>Mobile app with therapist integration</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html> 

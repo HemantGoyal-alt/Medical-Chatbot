@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mental Health Companion</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <img src="{{ url_for('static', filename='img/student.png') }}" class="logo" alt="Logo">
+    <h1 class="title">Welcome to Your<br>Mental Health Companion</h1>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+      <a href="/tech">Tech</a>
+	  <a href="/chat">Start Chat</a>
+      <a href="/research">Research</a>
+    </nav>
+
+    <!-- Flexible Onboarding Choice -->
+    <div class="card" id="choiceCard">
+      <h3>How would you like to begin?</h3>
+      <button class="continue-btn" onclick="startOnboarding()">Start with Mood Selection</button>
+      <button class="continue-btn" onclick="showChat()">Chat Now</button>
+    </div>
+
+    <!-- Onboarding Step 1: Mood -->
+    <div class="card mood-card" id="moodCard" style="display:none;">
+      <h3>🫥 How are you feeling today?</h3>
+      <div class="mood-options">
+        <button onclick="chooseMood('sad')">😔 Sad</button>
+        <button onclick="chooseMood('anxious')">😰 Anxious</button>
+        <button onclick="chooseMood('okay')">😐 Okay</button>
+        <button onclick="chooseMood('happy')">😊 Happy</button>
+      </div>
+    </div>
+
+    <!-- Onboarding Step 2: Stress -->
+    <div class="card stress-card" id="stressCard" style="display:none;">
+      <h3>📉 On a scale of 1 to 10, how stressed do you feel?</h3>
+      <input type="range" min="1" max="10" value="5" class="slider" id="stressRange">
+      <p>Stress Level: <span id="stressValue">5</span></p>
+      <button class="continue-btn" onclick="showChat()">Continue to Chat</button>
+    </div>
+
+    <!-- Chat UI -->
+    <div class="card chat-card" id="chatCard" style="display:none;">
+      <h3>💬 Mental Health Chatbot</h3>
+      <div id="messageFormeight" class="msg_card_body"></div>
+      <form id="messageArea" class="input-group">
+        <input type="text" id="text" name="msg" placeholder="Type your message..." autocomplete="off" class="form-control type_msg" required/>
+        <button type="submit" id="send" class="input-group-text send_btn"><i class="fas fa-location-arrow"></i></button>
+      </form>
+      <div class="quick-set">
+        <span>Set mood or stress anytime:</span>
+        <button onclick="showMoodQuick()">Mood</button>
+        <button onclick="showStressQuick()">Stress</button>
+      </div>
+    </div>
+
+    <div class="card video-card">
+      <video controls>
+        <source src="{{ url_for('static', filename='video/what_is_mental_health.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="bottom-message">
+      Hope you're feeling better. We're here to listen 💙
+    </div>
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://use.fontawesome.com/releases/v5.5.0/js/all.js" crossorigin="anonymous"></script>
+  <script>
+    let userMood = "";
+    let stressLevel = 5;
+
+    function startOnboarding() {
+      document.getElementById('choiceCard').style.display = 'none';
+      document.getElementById('moodCard').style.display = 'block';
+    }
+    function chooseMood(mood) {
+      userMood = mood;
+      $.post("/get", { msg: `mood: ${userMood}` });
+      document.getElementById('moodCard').style.display = 'none';
+      document.getElementById('stressCard').style.display = 'block';
+    }
+    function showChat() {
+      document.getElementById('choiceCard').style.display = 'none';
+      document.getElementById('moodCard').style.display = 'none';
+      document.getElementById('stressCard').style.display = 'none';
+      document.getElementById('chatCard').style.display = 'block';
+
+      // Call /start to get the greeting message(s)
+      $.ajax({
+        url: "/start",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify({ mood: userMood, stress: stressLevel }),
+        success: function(data) {
+          let responses = data.response;
+          if (!Array.isArray(responses)) {
+            responses = [responses];
+          }
+          const now = new Date();
+          const time = now.getHours() + ":" + (now.getMinutes() < 10 ? "0" + now.getMinutes() : now.getMinutes());
+          responses.forEach(function(msg) {
+            const welcome = `
+              <div class="d-flex justify-content-start mb-4">
+                <div class="img_cont_msg">
+                  <img src="https://cdn-icons-png.flaticon.com/512/387/387569.png" class="rounded-circle user_img_msg">
+                </div>
+                <div class="msg_cotainer">
+                  ${msg}
+                  <span class="msg_time">${time}</span>
+                </div>
+              </div>
+            `;
+            $("#messageFormeight").append(welcome);
+          });
+        }
+      });
+    }
+    // Quick set mood/stress from chat UI
+    function showMoodQuick() {
+      let mood = prompt('How are you feeling? (sad, anxious, okay, happy)');
+      if (mood) {
+        userMood = mood;
+        $.post("/get", { msg: `mood: ${userMood}` });
+      }
+    }
+    function showStressQuick() {
+      let stress = prompt('On a scale of 1-10, how stressed are you?');
+      if (stress && !isNaN(stress)) {
+        stressLevel = stress;
+        $.post("/get", { msg: `stress: ${stressLevel}` });
+      }
+    }
+    // Stress slider update
+    const slider = document.getElementById('stressRange');
+    const output = document.getElementById('stressValue');
+    if (slider && output) {
+      slider.oninput = function() {
+        output.innerText = slider.value;
+        stressLevel = slider.value;
+        $.post("/get", { msg: `stress: ${stressLevel}` });
+      };
+    }
+    $(document).ready(function () {
+      $("#messageArea").on("submit", function (event) {
+        event.preventDefault();
+        const now = new Date();
+        const time = now.getHours() + ":" + (now.getMinutes() < 10 ? "0" + now.getMinutes() : now.getMinutes());
+        var rawText = $("#text").val();
+        var userHtml = `
+          <div class="d-flex justify-content-end mb-4">
+            <div class="msg_cotainer_send">${rawText}<span class="msg_time_send">${time}</span></div>
+            <div class="img_cont_msg">
+              <img src="https://i.ibb.co/d5b84Xw/Untitled-design.png" class="rounded-circle user_img_msg">
+            </div>
+          </div>
+        `;
+        $("#text").val("");
+        $("#messageFormeight").append(userHtml);
+        $.ajax({
+          data: { msg: rawText },
+          type: "POST",
+          url: "/get",
+        }).done(function (data) {
+          var botHtml = `
+            <div class="d-flex justify-content-start mb-4">
+              <div class="img_cont_msg">
+                <img src="https://cdn-icons-png.flaticon.com/512/387/387569.png" class="rounded-circle user_img_msg">
+              </div>
+              <div class="msg_cotainer">${data}<span class="msg_time">${time}</span></div>
+            </div>
+          `;
+          $("#messageFormeight").append($.parseHTML(botHtml));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

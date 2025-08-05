@@ -1,0 +1,236 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fffdf4;
+  color: #1a1a1a;
+  padding: 30px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header Section */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  gap: 10px;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #2e2e2e;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background-color: #a83535;
+  transition: width 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Main Content */
+main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.left {
+  max-width: 50%;
+}
+
+.left h1 {
+  font-size: 3.8rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.left p {
+  font-size: 1.15rem;
+  color: #333;
+  line-height: 1.7;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Image in Rounded Box */
+.image-circle {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.image-circle img:hover {
+  transform: scale(1.05);
+}
+
+/* Chat Button */
+.chat-button {
+  padding: 14px 30px;
+  background-color: #a83535;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.chat-button:hover {
+  background-color: #8b2d2d;
+  transform: translateY(-2px);
+}
+
+/* Help Section */
+.help-section {
+  margin-top: 60px;
+  padding: 40px;
+  background-color: #fff0f0;
+  border-radius: 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+}
+
+.help-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.help-left,
+.help-right {
+  flex: 1;
+  min-width: 280px;
+}
+
+.help-left h2 {
+  font-size: 2rem;
+  color: #a83535;
+  margin-bottom: 15px;
+}
+
+.help-left p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.help-left ul,
+.help-right ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.help-left li,
+.help-right li {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.help-right h3 {
+  color: #a83535;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+/* Optional link styling for future clickable helplines */
+.help-left li a,
+.help-right li a {
+  color: #a83535;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.help-left li a:hover,
+.help-right li a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .left, .right {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .left h1 {
+    font-size: 2.6rem;
+  }
+
+  .chat-button {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .help-container {
+    flex-direction: column;
+  }
+
+  .help-left,
+  .help-right {
+    text-align: left;
+  }
+}
